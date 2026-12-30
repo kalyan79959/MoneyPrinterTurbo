@@ -1,0 +1,86 @@
+name: AutoClip Global - Generate Telugu Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Story or topic for the video"
+        required: true
+        type: string
+      aspect:
+        description: "Video format"
+        required: true
+        default: "9:16"
+        type: choice
+        options:
+          - "9:16"
+          - "16:9"
+          - "1:1"
+      voice:
+        description: "Telugu Edge TTS voice"
+        required: true
+        default: "te-IN-MohanNeural"
+        type: choice
+        options:
+          - "te-IN-MohanNeural"
+          - "te-IN-ShrutiNeural"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autoclip-global-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out AutoClip Global fork
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+
+      - name: Install Python 3.11
+        run: uv python install 3.11
+
+      - name: Generate video
+        env:
+          MPT_LLM_PROVIDER: ${{ vars.MPT_LLM_PROVIDER || 'gemini' }}
+          MPT_LLM_API_KEY: ${{ secrets.MPT_LLM_API_KEY }}
+          MPT_PIXABAY_API_KEY: ${{ secrets.MPT_PIXABAY_API_KEY }}
+          MPT_SUBJECT: ${{ inputs.topic }}
+          MPT_ASPECT: ${{ inputs.aspect }}
+          MPT_VOICE: ${{ inputs.voice }}
+        run: |
+          if [ -z "$MPT_LLM_API_KEY" ]; then
+            echo "::error::Add the MPT_LLM_API_KEY repository secret before running this workflow."
+            exit 1
+          fi
+          if [ -z "$MPT_PIXABAY_API_KEY" ]; then
+            echo "::error::Add the MPT_PIXABAY_API_KEY repository secret before running this workflow."
+            exit 1
+          fi
+
+          uv run --no-project --python 3.11 python docs/skill/mpt_agent.py \
+            --subject "$MPT_SUBJECT" \
+            -- \
+            --video-language te-IN \
+            --video-aspect "$MPT_ASPECT" \
+            --video-source pixabay \
+            --voice-name "$MPT_VOICE" \
+            --video-script-prompt "Create an original, natural Telugu narration for AutoClip Global. Target approximately 55 to 60 seconds when spoken. Use a strong opening hook, clear scene progression, and a memorable ending. Do not quote copyrighted stories, scripts, or lyrics." \
+            --subtitle-enabled
+
+      - name: Upload generated MP4
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autoclip-global-video
+          path: ~/MoneyPrinterTurbo/storage/tasks/**/*.mp4
+          if-no-files-found: error
+          retention-days: 7
