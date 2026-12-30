@@ -52,7 +52,7 @@ jobs:
         env:
           MPT_LLM_PROVIDER: ${{ vars.MPT_LLM_PROVIDER || 'gemini' }}
           MPT_LLM_API_KEY: ${{ secrets.MPT_LLM_API_KEY }}
-          MPT_PEXELS_API_KEY: ${{ secrets.MPT_PEXELS_API_KEY }}
+          MPT_PIXABAY_API_KEY: ${{ secrets.MPT_PIXABAY_API_KEY }}
           MPT_SUBJECT: ${{ inputs.topic }}
           MPT_ASPECT: ${{ inputs.aspect }}
           MPT_VOICE: ${{ inputs.voice }}
@@ -61,8 +61,8 @@ jobs:
             echo "::error::Add the MPT_LLM_API_KEY repository secret before running this workflow."
             exit 1
           fi
-          if [ -z "$MPT_PEXELS_API_KEY" ]; then
-            echo "::error::Add the MPT_PEXELS_API_KEY repository secret before running this workflow."
+          if [ -z "$MPT_PIXABAY_API_KEY" ]; then
+            echo "::error::Add the MPT_PIXABAY_API_KEY repository secret before running this workflow."
             exit 1
           fi
 
@@ -71,7 +71,7 @@ jobs:
             -- \
             --video-language te-IN \
             --video-aspect "$MPT_ASPECT" \
-            --video-source pexels \
+            --video-source pixabay \
             --voice-name "$MPT_VOICE" \
             --video-script-prompt "Create an original, natural Telugu narration for AutoClip Global. Target approximately 55 to 60 seconds when spoken. Use a strong opening hook, clear scene progression, and a memorable ending. Do not quote copyrighted stories, scripts, or lyrics." \
             --subtitle-enabled
