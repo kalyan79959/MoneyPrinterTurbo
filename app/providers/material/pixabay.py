@@ -1,4 +1,4 @@
-"""Pixabay stock video search protocol."""
+""""Pixabay stock video search protocol."""
 
 import math
 from typing import Any, List
@@ -40,10 +40,9 @@ def search_videos_pixabay(
     video_width, video_height = aspect.to_resolution()
 
     api_key = get_api_key("pixabay_api_keys")
-    # Build URL
     params = {
         "q": search_term,
-        "video_type": "all",  # Accepted values: "all", "film", "animation"
+        "video_type": "all",
         "per_page": 50,
         "key": api_key,
     }
@@ -80,9 +79,15 @@ def search_videos_pixabay(
             return []
 
         if status_code >= 400:
+            # Pixabay often explains HTTP 400 in a plain-text response. Log only
+            # a short, key-redacted excerpt to diagnose the cause safely.
+            response_excerpt = str(getattr(r, "text", "") or "")[:300]
+            if api_key:
+                response_excerpt = response_excerpt.replace(api_key, "[REDACTED]")
             logger.error(
                 "pixabay search request failed: "
-                f"status={status_code}, content_type={content_type or 'unknown'}"
+                f"status={status_code}, content_type={content_type or 'unknown'}, "
+                f"response={response_excerpt!r}"
             )
             return []
 
@@ -102,12 +107,10 @@ def search_videos_pixabay(
             logger.error("pixabay video search returned an unsupported response")
             return video_items
         videos = response["hits"]
-        # loop through each video in the result
         for v in videos:
             if not isinstance(v, dict):
                 continue
             duration = v.get("duration")
-            # check if video has desired minimum duration
             if (
                 isinstance(duration, bool)
                 or not isinstance(duration, (int, float))
@@ -118,10 +121,6 @@ def search_videos_pixabay(
             video_files = v.get("videos")
             if not isinstance(video_files, dict):
                 continue
-            # Pixabay lists large (usually 3840x2160) before medium (usually
-            # 1920x1080). As for Pexels, try the files from the smallest up and
-            # keep the first that fills the output: a larger file only takes
-            # longer to download and decode before it is scaled down.
             for video_type, video in sorted(
                 video_files.items(), key=_pixabay_rendition_area
             ):
@@ -135,8 +134,6 @@ def search_videos_pixabay(
                 video_url = video.get("url")
                 if not isinstance(video_url, str) or not video_url:
                     continue
-                # Pixabay 很少返回原生方形视频；1:1 输出继续接受满足分辨率的
-                # 候选并由合成阶段裁剪。横竖屏则必须严格匹配目标方向。
                 orientation_matches = aspect == VideoAspect.square or (
                     _matches_video_aspect(w, h, aspect)
                 )
