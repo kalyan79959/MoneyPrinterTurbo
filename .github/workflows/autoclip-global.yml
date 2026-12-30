@@ -51,6 +51,9 @@ jobs:
       - name: Generate video
         env:
           MPT_LLM_PROVIDER: ${{ vars.MPT_LLM_PROVIDER || 'gemini' }}
+          # Gemini 3.5 Flash-Lite is selected as the no-billing default.
+          # Override this repository variable only with a model enabled for your project.
+          MPT_LLM_MODEL_NAME: ${{ vars.MPT_LLM_MODEL_NAME || 'gemini-3.5-flash-lite' }}
           MPT_LLM_API_KEY: ${{ secrets.MPT_LLM_API_KEY }}
           MPT_PIXABAY_API_KEY: ${{ secrets.MPT_PIXABAY_API_KEY }}
           MPT_SUBJECT: ${{ inputs.topic }}
