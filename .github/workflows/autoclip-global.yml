@@ -1,4 +1,4 @@
-name: AutoClip Global - Generate Telugu Short
+name: AutoClip Global - DARK FILES Part 1
 
 on:
   workflow_dispatch:
@@ -6,6 +6,7 @@ on:
       topic:
         description: "Story or topic for the video"
         required: true
+        default: "DARK FILES – ROOM 309 – PART 1: THE UNKNOWN CALL"
         type: string
       aspect:
         description: "Video format"
@@ -17,13 +18,18 @@ on:
           - "16:9"
           - "1:1"
       voice:
-        description: "Telugu male cinematic narrator (female option also available)"
+        description: "Telugu narrator"
         required: true
         default: "te-IN-MohanNeural"
         type: choice
         options:
           - "te-IN-MohanNeural"
           - "te-IN-ShrutiNeural"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/autoclip-global.yml"
 
 permissions:
   contents: read
@@ -48,17 +54,15 @@ jobs:
       - name: Install Python 3.11
         run: uv python install 3.11
 
-      - name: Generate video
+      - name: Generate DARK FILES Part 1 video
         env:
           MPT_LLM_PROVIDER: ${{ vars.MPT_LLM_PROVIDER || 'gemini' }}
-          # Gemini 3.5 Flash-Lite is selected as the no-billing default.
-          # Override this repository variable only with a model enabled for your project.
           MPT_LLM_MODEL_NAME: ${{ vars.MPT_LLM_MODEL_NAME || 'gemini-3.5-flash-lite' }}
           MPT_LLM_API_KEY: ${{ secrets.MPT_LLM_API_KEY }}
           MPT_PIXABAY_API_KEY: ${{ secrets.MPT_PIXABAY_API_KEY }}
-          MPT_SUBJECT: ${{ inputs.topic }}
-          MPT_ASPECT: ${{ inputs.aspect }}
-          MPT_VOICE: ${{ inputs.voice }}
+          MPT_SUBJECT: ${{ inputs.topic || 'DARK FILES – ROOM 309 – PART 1: THE UNKNOWN CALL. A 27-year-old man named Kalyan in Hyderabad receives a mysterious phone call warning him never to enter Room 309. After the call disconnects, a photo appears on his phone showing Kalyan standing outside Room 309, dated tomorrow. Build a clear beginning, escalating suspense, and end on this cliffhanger.' }}
+          MPT_ASPECT: ${{ inputs.aspect || '9:16' }}
+          MPT_VOICE: ${{ inputs.voice || 'te-IN-MohanNeural' }}
         run: |
           if [ -z "$MPT_LLM_API_KEY" ]; then
             echo "::error::Add the MPT_LLM_API_KEY repository secret before running this workflow."
@@ -77,13 +81,13 @@ jobs:
             --video-source pixabay \
             --voice-name "$MPT_VOICE" \
             --no-subtitle-enabled \
-            --video-script-prompt "Write an original Telugu cinematic narration for AutoClip Global, around 55 to 60 seconds when spoken. Use a gripping curiosity hook in the first sentence, then build tension with vivid but concise scene-by-scene storytelling. Speak directly to the viewer where natural. Vary sentence length and punctuation to create natural pauses, emphasis, suspense, and a strong emotional payoff. Keep the language conversational and expressive, not formal, flat, repetitive, or robotic. End with a memorable reveal or an intriguing question. Output only the Telugu narration to be spoken; do not include stage directions, voice labels, subtitles, captions, timestamps, or bracketed emotion tags. Do not quote copyrighted stories, scripts, or lyrics."
+            --video-script-prompt "Create Part 1 of a continuous original Telugu cinematic mystery-horror series called DARK FILES: ROOM 309. Main character Kalyan is a 27-year-old man in Hyderabad. Keep the plot coherent: establish Kalyan's ordinary night, an unknown caller warns him not to enter Room 309, the call abruptly disconnects, then a mysterious photo appears showing Kalyan outside Room 309 with tomorrow's date. Build curiosity and suspense scene by scene; finish exactly on this cliffhanger without resolving it. Use expressive conversational Telugu narration with a gripping opening hook, natural pauses, varied sentence lengths, and a memorable final reveal. Around 55-60 seconds spoken. Output only spoken Telugu narration. No stage directions, voice labels, subtitles, captions, timestamps, or bracketed emotion tags. Do not quote copyrighted stories, scripts, or lyrics."
 
       - name: Upload generated MP4
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: autoclip-global-video
+          name: dark-files-room-309-part-1
           path: ~/MoneyPrinterTurbo/storage/tasks/**/*.mp4
           if-no-files-found: error
           retention-days: 7
