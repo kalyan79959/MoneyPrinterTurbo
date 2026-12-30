@@ -7,7 +7,7 @@ This fork adds a manual GitHub Actions workflow for generating a Telugu narrated
 Add these repository secrets under **Settings → Secrets and variables → Actions → New repository secret**:
 
 - `MPT_LLM_API_KEY`: API key for the selected LLM provider. The workflow defaults to Gemini.
-- `MPT_PEXELS_API_KEY`: Pexels API key for stock footage.
+- `MPT_PIXABAY_API_KEY`: free Pixabay API key for stock footage (get it after signing in at https://pixabay.com/api/docs/).
 
 Optional repository variable:
 
@@ -22,11 +22,11 @@ Do not paste keys into workflow files, commits, issues, or chat. The workflow st
 3. Choose **Run workflow**, enter a topic, aspect ratio, and Telugu voice.
 4. Wait for the run to finish and download the `autoclip-global-video` artifact.
 
-The default output is a 9:16 Telugu short with Edge TTS narration and subtitles, using Pexels footage. The script prompt targets roughly 55–60 seconds; actual duration can vary with narration speed and generated script length.
+The default output is a 9:16 Telugu short with Edge TTS narration and subtitles, using Pixabay footage. The script prompt targets roughly 55–60 seconds; actual duration can vary with narration speed and generated script length.
 
 ## Cost and rights safeguards
 
-- This workflow selects Pexels stock footage and Edge TTS; it does not select paid AI video-generation providers.
+- This workflow selects Pixabay stock footage and Edge TTS; it does not select paid AI video-generation providers.
 - The LLM provider may charge according to its own plan/API pricing. No API is guaranteed free or unlimited.
 - Check each downloaded asset's current license and any applicable attribution/restrictions before publishing. No automated workflow can guarantee that every asset is copyright-claim-proof or that YouTube monetization will be approved.
 - Generated artifacts are retained for 7 days by GitHub Actions.
