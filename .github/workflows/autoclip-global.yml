@@ -17,7 +17,7 @@ on:
           - "16:9"
           - "1:1"
       voice:
-        description: "Telugu Edge TTS voice"
+        description: "Telugu male cinematic narrator (female option also available)"
         required: true
         default: "te-IN-MohanNeural"
         type: choice
@@ -76,8 +76,7 @@ jobs:
             --video-aspect "$MPT_ASPECT" \
             --video-source pixabay \
             --voice-name "$MPT_VOICE" \
-            --video-script-prompt "Create an original, natural Telugu narration for AutoClip Global. Target approximately 55 to 60 seconds when spoken. Use a strong opening hook, clear scene progression, and a memorable ending. Do not quote copyrighted stories, scripts, or lyrics." \
-            --subtitle-enabled
+            --video-script-prompt "Write an original Telugu cinematic narration for AutoClip Global, around 55 to 60 seconds when spoken. Use a gripping curiosity hook in the first sentence, then build tension with vivid but concise scene-by-scene storytelling. Speak directly to the viewer where natural. Vary sentence length and punctuation to create natural pauses, emphasis, suspense, and a strong emotional payoff. Keep the language conversational and expressive, not formal, flat, repetitive, or robotic. End with a memorable reveal or an intriguing question. Output only the Telugu narration to be spoken; do not include stage directions, voice labels, subtitles, captions, timestamps, or bracketed emotion tags. Do not quote copyrighted stories, scripts, or lyrics."
 
       - name: Upload generated MP4
         if: success()
