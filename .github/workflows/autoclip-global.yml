@@ -76,6 +76,7 @@ jobs:
             --video-aspect "$MPT_ASPECT" \
             --video-source pixabay \
             --voice-name "$MPT_VOICE" \
+            --no-subtitle-enabled \
             --video-script-prompt "Write an original Telugu cinematic narration for AutoClip Global, around 55 to 60 seconds when spoken. Use a gripping curiosity hook in the first sentence, then build tension with vivid but concise scene-by-scene storytelling. Speak directly to the viewer where natural. Vary sentence length and punctuation to create natural pauses, emphasis, suspense, and a strong emotional payoff. Keep the language conversational and expressive, not formal, flat, repetitive, or robotic. End with a memorable reveal or an intriguing question. Output only the Telugu narration to be spoken; do not include stage directions, voice labels, subtitles, captions, timestamps, or bracketed emotion tags. Do not quote copyrighted stories, scripts, or lyrics."
 
       - name: Upload generated MP4
