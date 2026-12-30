@@ -308,6 +308,7 @@ def apply_environment_config(config_path: Path) -> None:
     base_url = os.environ.get("MPT_LLM_BASE_URL", "").strip()
     model_name = os.environ.get("MPT_LLM_MODEL_NAME", "").strip()
     pexels_key = os.environ.get("MPT_PEXELS_API_KEY", "").strip()
+    pixabay_key = os.environ.get("MPT_PIXABAY_API_KEY", "").strip()
     seedance_key = os.environ.get("MPT_VOLCENGINE_ARK_API_KEY", "").strip()
     ofox_key = os.environ.get("MPT_OFOX_API_KEY", "").strip()
     metaso_minimax_key = os.environ.get(
@@ -333,6 +334,7 @@ def apply_environment_config(config_path: Path) -> None:
             base_url,
             model_name,
             pexels_key,
+            pixabay_key,
             seedance_key,
             ofox_key,
             metaso_minimax_key,
@@ -372,6 +374,9 @@ def apply_environment_config(config_path: Path) -> None:
     if pexels_key:
         text = _replace_config_value(text, "pexels_api_keys", [pexels_key])
         changes.append("pexels_api_keys")
+    if pixabay_key:
+        text = _replace_config_value(text, "pixabay_api_keys", [pixabay_key])
+        changes.append("pixabay_api_keys")
     if seedance_key:
         text = _replace_config_value(
             text, "volcengine_seedance_api_key", seedance_key
