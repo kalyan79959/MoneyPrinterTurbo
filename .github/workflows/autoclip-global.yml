@@ -91,3 +91,4 @@ jobs:
           path: ~/MoneyPrinterTurbo/storage/tasks/**/*.mp4
           if-no-files-found: error
           retention-days: 7
+# Trigger video generation workflow
