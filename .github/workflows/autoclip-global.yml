@@ -60,7 +60,7 @@ jobs:
           MPT_LLM_MODEL_NAME: ${{ vars.MPT_LLM_MODEL_NAME || 'gemini-3.5-flash-lite' }}
           MPT_LLM_API_KEY: ${{ secrets.MPT_LLM_API_KEY }}
           MPT_PIXABAY_API_KEY: ${{ secrets.MPT_PIXABAY_API_KEY }}
-          MPT_SUBJECT: ${{ inputs.topic || 'DARK FILES – ROOM 309 – PART 1: THE UNKNOWN CALL. A 27-year-old man named Kalyan in Hyderabad receives a mysterious phone call warning him never to enter Room 309. After the call disconnects, a photo appears on his phone showing Kalyan standing outside Room 309, dated tomorrow. Build a clear beginning, escalating suspense, and end on this cliffhanger.' }}
+          MPT_SUBJECT: "${{ inputs.topic || 'DARK FILES – ROOM 309 – PART 1: THE UNKNOWN CALL. A 27-year-old man named Kalyan in Hyderabad receives a mysterious phone call warning him never to enter Room 309. After the call disconnects, a photo appears on his phone showing Kalyan standing outside Room 309, dated tomorrow. Build a clear beginning, escalating suspense, and end on this cliffhanger.' }}"
           MPT_ASPECT: ${{ inputs.aspect || '9:16' }}
           MPT_VOICE: ${{ inputs.voice || 'te-IN-MohanNeural' }}
         run: |
